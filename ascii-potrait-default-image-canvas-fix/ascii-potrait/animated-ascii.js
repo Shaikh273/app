@@ -13,11 +13,11 @@
 
   // ---------- Settings you can tweak ----------
   // Light → dense. Plain keyboard characters, sorted by how much "ink" they use.
-  const RAMP = "  iljtfrcvuxznoasepdbqghkmwIJLTFCYUVXZNKAHSEBDGRPQOMW#%&@"; // light letter strokes to dense shapes
-  const BG_RAMP = " .,:~-";           // characters for the drifting backdrop
-  const SCRAMBLE = "loveushonu!<>-_\\/[]{}=+*^?#%@$&abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const RAMP = "  .:-~=+*?!7%8@0";   // a space means "leave this spot black"
+  const BG_RAMP = " .,:;~-";           // characters for the drifting backdrop
+  const SCRAMBLE = "!<>-_\\/[]{}=+*^?#%@$&01";
   const FONT = "'Courier New', ui-monospace, Menlo, monospace";
-  const CHAR_ASPECT = 0.6;             // monospace glyph width ÷ height
+  const CHAR_ASPECT = 0.67;            // cell width leaves a small gap between monospace glyphs
   const CHAR_SIZE = 9.5;               // character height in px: smaller = more detail
   const REVEAL_SECONDS = 3.4;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -111,13 +111,30 @@
       return sum / n;
     };
 
-    // Background = transparent pixels, plus near-white pixels connected to the
-    // photo's border (flood fill), so plain white backdrops disappear too.
-    const isBackdrop = (c, r) => {
+    // Always remove transparent pixels. Remove near-white connected backgrounds
+    // only when most of the photo's outer edge is near-white, preserving pale skies.
+    const isLightBackdrop = (c, r) => {
       const j = (r * cols + c) * 4;
-      if (px[j + 3] < 200) return true;
       const sat = Math.max(px[j], px[j + 1], px[j + 2]) - Math.min(px[j], px[j + 1], px[j + 2]);
       return lumAt(c, r) > 0.8 && sat < 30;
+    };
+    let lightEdge = 0, edgeCells = 0;
+    for (let c = 0; c < cols; c++) {
+      for (const r of [0, rows - 1]) {
+        edgeCells++;
+        if (isLightBackdrop(c, r)) lightEdge++;
+      }
+    }
+    for (let r = 1; r < rows - 1; r++) {
+      for (const c of [0, cols - 1]) {
+        edgeCells++;
+        if (isLightBackdrop(c, r)) lightEdge++;
+      }
+    }
+    const removeLightBackground = lightEdge / edgeCells > 0.72;
+    const isBackdrop = (c, r) => {
+      const j = (r * cols + c) * 4;
+      return px[j + 3] < 200 || (removeLightBackground && isLightBackdrop(c, r));
     };
     const bgMask = new Uint8Array(cols * rows);
     const stack = [];
