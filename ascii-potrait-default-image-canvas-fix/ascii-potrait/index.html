@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Anniversary ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #08050b;
+      color: white;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    #portrait {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .anniversary-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 1s ease, visibility 1s ease;
+      padding: 24px;
+      box-sizing: border-box;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(30, 5, 22, 0.05),
+        rgba(5, 2, 10, 0.55)
+      );
+    }
+
+    .anniversary-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .eyebrow {
+      color: #f7c9d8;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      animation: fadeIn 2s ease both;
+    }
+
+    .heart {
+      color: #ff789e;
+      font-size: 35px;
+      margin-bottom: 12px;
+      animation: heartbeat 1.7s infinite;
+      text-shadow: 0 0 25px rgba(255, 90, 145, .8);
+    }
+
+    .anniversary-title {
+      font-size: clamp(44px, 9vw, 100px);
+      line-height: 1.05;
+      font-weight: normal;
+      font-style: italic;
+      margin: 0;
+      background: linear-gradient(
+        120deg,
+        #fff4f6,
+        #ffb5cb,
+        #fff0d4,
+        #f7c4e1
+      );
+      background-size: 250% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      text-shadow: 0 0 35px rgba(255, 140, 180, .12);
+      animation: shimmer 6s linear infinite, fadeIn 2s ease both;
+    }
+
+    .subtitle {
+      font-size: clamp(15px, 2.5vw, 22px);
+      letter-spacing: 3px;
+      color: #ffe0e9;
+      margin-top: 22px;
+      animation: fadeIn 3s ease both;
+    }
+
+    .divider {
+      width: 100px;
+      height: 1px;
+      margin: 30px auto;
+      background: linear-gradient(90deg, transparent, #f4a9c0, transparent);
+    }
+
+    .message {
+      max-width: 560px;
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1.9;
+      color: rgba(255, 239, 245, .95);
+      letter-spacing: .5px;
+      animation: fadeIn 4s ease both;
+    }
+
+    .signature {
+      margin-top: 30px;
+      font-size: 23px;
+      font-style: italic;
+      color: #ffb5cc;
+      text-shadow: 0 0 20px rgba(255, 100, 160, .4);
+    }
+
+    .bottom-note {
+      position: absolute;
+      bottom: 35px;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: rgba(255, 220, 232, .7);
+      text-transform: uppercase;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #ffd9e5;
+      opacity: .65;
+      animation: float 6s ease-in-out infinite;
+      font-size: 17px;
+    }
+
+    .sparkle:nth-child(1) { top: 15%; left: 15%; }
+    .sparkle:nth-child(2) { top: 25%; right: 13%; animation-delay: 1s; }
+    .sparkle:nth-child(3) { bottom: 22%; left: 20%; animation-delay: 2s; }
+    .sparkle:nth-child(4) { bottom: 18%; right: 18%; animation-delay: 3s; }
+
+    #caption {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      to { background-position: 250% center; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.2); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-22px) rotate(15deg); }
+    }
+
+    @media (max-width: 600px) {
+      .eyebrow { letter-spacing: 4px; }
+      .subtitle { letter-spacing: 2px; }
+      .message { max-width: 330px; }
+      .bottom-note { letter-spacing: 3px; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="portrait"
+    aria-label="An animated portrait drawn with ASCII characters">
+  </canvas>
+
+  <div class="anniversary-overlay">
+    <span class="sparkle">✧</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✧</span>
+    <span class="sparkle">✦</span>
+
+    <div class="eyebrow">A celebration of love & togetherness</div>
+
+    <div class="heart">♥</div>
+
+    <h1 class="anniversary-title">
+      Happy Anniversary
+    </h1>
+
+    <div class="subtitle">
+      Forever looks beautiful with you
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="message">
+      Every moment, every smile, every little memory
+      has made this journey so special.
+
+      <br />
+
+      Here's to all the love we've shared,
+      all the dreams we've made,
+      and all the beautiful moments still waiting for us.
+    </div>
+
+    <div class="signature">
+      With all my love, always. ❤️
+    </div>
+
+    <div class="bottom-note">
+      Together • Today • Tomorrow • Forever
+    </div>
+  </div>
+
+  <div id="caption">Happy Anniversary ❤️</div>
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+  <script>
+    window.setTimeout(() => {
+      document.querySelector(".anniversary-overlay")?.classList.add("is-hidden");
+      window.setTimeout(() => window.dispatchEvent(new Event("portrait-gallery-start")), 100);
+    }, 6000);
+  </script>
+</body>
+</html>
